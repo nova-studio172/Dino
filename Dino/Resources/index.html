@@ -9,15 +9,32 @@
   #wrap{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
   canvas{display:block;touch-action:none}
   #hint{font:14px -apple-system,sans-serif;color:#535353;margin-top:12px}
-  #bar{position:fixed;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;background:#dee1e6;pointer-events:none}
-  #omnibox{display:flex;align-items:center;gap:8px;background:#fff;border-radius:24px;padding:10px 16px;font:16px -apple-system,sans-serif;color:#202124;box-shadow:0 1px 2px rgba(0,0,0,.12)}
-  #omnibox .lock{color:#5f6368;font-size:13px}
-  @media (prefers-color-scheme:dark){#bar{background:#35363a}#omnibox{background:#202124;color:#e8eaed}}
-  @media (prefers-color-scheme:dark){html,body{background:#202124}#hint{color:#bdc1c6}}
+  #bar{position:fixed;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top) + 8px) 10px 8px;background:#dee1e6;pointer-events:none;display:flex;align-items:center;gap:4px}
+  #bar .btn{width:34px;height:34px;flex:0 0 34px;display:flex;align-items:center;justify-content:center;color:#5f6368}
+  #bar .btn svg{width:20px;height:20px;fill:currentColor}
+  #bar .btn.dim{color:#b0b4ba}
+  #omnibox{flex:1;display:flex;align-items:center;gap:10px;background:#fff;border-radius:20px;padding:0 14px;height:38px;font:15px -apple-system,sans-serif;color:#202124;min-width:0}
+  #omnibox svg{width:16px;height:16px;fill:#5f6368;flex:0 0 16px}
+  #omnibox .url{white-space:nowrap;overflow:hidden}
+  #omnibox .star{margin-left:auto}
+  #avatar{width:26px;height:26px;flex:0 0 26px;border-radius:50%;background:#7b1fa2;color:#fff;display:flex;align-items:center;justify-content:center;font:600 13px -apple-system,sans-serif;margin:0 4px}
+  @media (prefers-color-scheme:dark){#bar{background:#35363a}#omnibox{background:#202124;color:#e8eaed}#bar .btn{color:#bdc1c6}#bar .btn.dim{color:#5f6368}#omnibox svg{fill:#bdc1c6}}
 </style>
 </head>
 <body>
-<div id="bar"><div id="omnibox"><span class="lock">&#128274;</span><span>chrome://dino</span></div></div>
+<div id="bar">
+  <div class="btn dim"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></div>
+  <div class="btn dim"><svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8-8-8z"/></svg></div>
+  <div class="btn"><svg viewBox="0 0 24 24"><path d="M17.65 6.35A8 8 0 1 0 19.73 14h-2.08a6 6 0 1 1-1.41-6.24L13 11h7V4l-2.35 2.35z"/></svg></div>
+  <div id="omnibox">
+    <svg viewBox="0 0 24 24"><path d="M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zm-6 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm3.1-9H8.9V6a3.1 3.1 0 0 1 6.2 0v2z"/></svg>
+    <span class="url">chrome://dino</span>
+    <svg class="star" viewBox="0 0 24 24"><path d="M22 9.24l-7.19-.62L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.63-7.03L22 9.24zM12 15.4l-3.76 2.27 1-4.28-3.32-2.88 4.38-.38L12 6.1l1.71 4.04 4.38.38-3.32 2.88 1 4.28L12 15.4z"/></svg>
+  </div>
+  <div class="btn"><svg viewBox="0 0 24 24"><path d="M20.5 11H19V7a2 2 0 0 0-2-2h-4V3.5a2.5 2.5 0 0 0-5 0V5H4a2 2 0 0 0-2 2v4H.5a2.5 2.5 0 0 0 0 5H2v4a2 2 0 0 0 2 2h4v1.5a2.5 2.5 0 0 0 5 0V19h4a2 2 0 0 0 2-2v-4h1.5a2.5 2.5 0 0 0 0-5z"/></svg></div>
+  <div id="avatar">O</div>
+  <div class="btn"><svg viewBox="0 0 24 24"><path d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg></div>
+</div>
 <div id="wrap">
   <canvas id="game"></canvas>
   <div id="hint">Tap to jump &middot; hold lower half to duck</div>
