@@ -106,52 +106,115 @@ function spawnObstacle() {
 
 function rect(x, y, w, h) { ctx.fillRect(x * scale, y * scale, w * scale, h * scale); }
 
-function drawDino() {
-  const baseY = (groundY / scale) - dino.h - dino.y;
+
+// Pixel maps drawn from scratch to match the classic silhouette proportions.
+const DINO_BODY = [
+"                      ████████  ",
+"                     ███ ██████ ",
+"                     ██████████ ",
+"                     █████      ",
+"                     ███████    ",
+"  █                 █████       ",
+"  ██               ████         ",
+"  ███             ███           ",
+"  ████           ███            ",
+"  █████         ████            ",
+"  ██████████████████            ",
+"  ████████████████  █           ",
+"   ██████████████   ██          ",
+"    ████████████                ",
+"     ██████████                 ",
+];
+const DINO_LEGS_A = [
+"      ██     ███                ",
+"      ██      ██                ",
+"      ███                       ",
+];
+const DINO_LEGS_B = [
+"      ███    ██                 ",
+"           ███                  ",
+"           ██                   ",
+];
+const DINO_DUCK = [
+"                                      ████████  ",
+"                                     ███ ██████ ",
+"                                     ██████████ ",
+"                                     █████      ",
+"  █                                  ███████    ",
+"  ███                               ████        ",
+"  ███████████████████████████████████           ",
+"  ████████████████████████████████  █           ",
+"   ██████████████████████████████   ██          ",
+];
+const CACTUS_SMALL = [
+"    ██    ",
+"    ██    ",
+" █  ██  █ ",
+" █  ██  █ ",
+" ████████ ",
+"    ██    ",
+"    ██    ",
+"    ██    ",
+];
+const CACTUS_LARGE = [
+"     ██     ",
+"     ██  █  ",
+"  █  ██  █  ",
+"  █  ██  █  ",
+"  ████████  ",
+"     ██     ",
+"     ██     ",
+"     ██     ",
+"     ██     ",
+"     ██     ",
+];
+const BIRD_A = [
+"        ██              ",
+"        ███             ",
+"        ████            ",
+"  ████████████████      ",
+" ████████████████████   ",
+"        ███             ",
+];
+const BIRD_B = [
+"  ████████████████      ",
+" ████████████████████   ",
+"        ███             ",
+"        ████            ",
+"        ███             ",
+"        ██              ",
+];
+function drawMap(map, x, yTop, px) {
   ctx.fillStyle = FG;
-  if (dino.ducking && dino.y === 0) {
-    rect(dino.x, baseY + 22, 52, 14);            // body
-    rect(dino.x + 44, baseY + 16, 16, 12);       // head
-    rect(dino.x + 56, baseY + 22, 6, 5);         // jaw
-    const leg = (frame >> 3) % 2;
-    rect(dino.x + 8, baseY + 36, 6, 8 - leg * 3);
-    rect(dino.x + 30, baseY + 36, 6, 5 + leg * 3);
-    rect(dino.x - 8, baseY + 20, 10, 6);         // tail
-  } else {
-    rect(dino.x + 6, baseY + 14, 24, 18);        // body
-    rect(dino.x + 22, baseY, 18, 14);            // head
-    rect(dino.x + 34, baseY + 10, 8, 5);         // jaw
-    rect(dino.x - 4, baseY + 12, 12, 7);         // tail
-    rect(dino.x + 26, baseY + 20, 5, 9);         // arm
-    if (dino.y > 0) {
-      rect(dino.x + 10, baseY + 32, 6, 10);
-      rect(dino.x + 22, baseY + 32, 6, 8);
-    } else {
-      const leg = (frame >> 3) % 2;
-      rect(dino.x + 10, baseY + 32, 6, 12 - leg * 5);
-      rect(dino.x + 22, baseY + 32, 6, 7 + leg * 5);
+  for (let r = 0; r < map.length; r++) {
+    const row = map[r];
+    for (let c = 0; c < row.length; c++) {
+      if (row[c] === '█') ctx.fillRect((x + c * px) * scale, (yTop + r * px) * scale, px * scale + 0.5, px * scale + 0.5);
     }
-    ctx.fillStyle = BG;
-    rect(dino.x + 32, baseY + 4, 3, 3);          // eye
   }
 }
-
+function drawDino() {
+  const gy = groundY / scale;
+  if (dino.ducking && dino.y === 0) {
+    drawMap(DINO_DUCK, dino.x - 6, gy - 30, 1.55);
+  } else {
+    const top = gy - 47 - dino.y;
+    drawMap(DINO_BODY, dino.x - 4, top, 1.55);
+    if (dino.y > 0) drawMap(DINO_LEGS_A, dino.x - 4, top + 15 * 1.55, 1.55);
+    else drawMap(((frame >> 3) % 2) ? DINO_LEGS_A : DINO_LEGS_B, dino.x - 4, top + 15 * 1.55, 1.55);
+  }
+}
 function drawObstacle(o) {
-  ctx.fillStyle = FG;
   const gy = groundY / scale;
   if (o.type === 'cactus') {
+    const map = o.tall ? CACTUS_LARGE : CACTUS_SMALL;
+    const px = o.tall ? 2.3 : 2.0;
     for (let i = 0; i < o.n; i++) {
-      const x = o.x + i * (o.tall ? 16 : 14), w = o.tall ? 12 : 10;
-      rect(x + 3, gy - o.h, w - 6, o.h);
-      rect(x, gy - o.h * 0.62, 4, o.h * 0.3);
-      rect(x + w - 4, gy - o.h * 0.78, 4, o.h * 0.36);
+      drawMap(map, o.x + i * (o.tall ? 16 : 14), gy - map.length * px, px);
     }
   } else {
-    const y = gy - o.y - o.h;
-    rect(o.x + 10, y + 14, 24, 8);
-    rect(o.x + 30, y + 10, 12, 7);
-    const up = ((frame >> 3) + o.flap) % 2 === 0;
-    if (up) rect(o.x + 14, y, 8, 16); else rect(o.x + 14, y + 20, 8, 12);
+    const map = (((frame >> 3) + o.flap) % 2) ? BIRD_A : BIRD_B;
+    drawMap(map, o.x, gy - o.y - 26, 1.9);
   }
 }
 
@@ -218,7 +281,15 @@ function loop(now) {
   if (state !== 'running') {
     ctx.textAlign = 'center';
     ctx.font = `600 ${Math.round(17 * scale + 5)}px -apple-system, sans-serif`;
-    ctx.fillText(state === 'ready' ? 'Tap to start' : 'GAME OVER — tap to restart', W / 2, H / 2 - 10 * scale);
+    if (state === 'ready') ctx.fillText('Tap to start', W / 2, H / 2 - 10 * scale);
+    else {
+      ctx.fillText('G A M E   O V E R', W / 2, H / 2 - 16 * scale);
+      ctx.strokeStyle = FG; ctx.lineWidth = 2.5 * scale + 1;
+      ctx.beginPath(); ctx.arc(W / 2, H / 2 + 16 * scale, 15 * scale + 4, -0.4, Math.PI * 1.55); ctx.stroke();
+      ctx.fillStyle = FG;
+      const ax = W / 2 + (15 * scale + 4) * Math.cos(-0.4), ay = H / 2 + 16 * scale + (15 * scale + 4) * Math.sin(-0.4);
+      ctx.beginPath(); ctx.moveTo(ax + 7, ay - 2); ctx.lineTo(ax - 4, ay - 6); ctx.lineTo(ax - 1, ay + 6); ctx.closePath(); ctx.fill();
+    }
   }
 }
 requestAnimationFrame(loop);
