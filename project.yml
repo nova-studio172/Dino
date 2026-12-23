@@ -22,6 +22,8 @@ targets:
       path: Dino/Info.plist
       properties:
         CFBundleDisplayName: Dino
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         UILaunchStoryboardName: ""
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
