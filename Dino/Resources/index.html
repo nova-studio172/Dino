@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>chrome://dino</title>
+<title>chrome://dino/</title>
 <style>
 /* Copyright 2013 The Chromium Authors
  * Use of this source code is governed by a BSD-style license that can be
@@ -1067,10 +1067,10 @@ html[dir='rtl'].offline .icon-offline {
 
 html,body{margin:0;height:100%;background:#fff;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 @media (prefers-color-scheme:dark){html,body{background:#202124}}
-.offline .interstitial-wrapper{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;max-width:none;padding-top:0;margin:0;width:100%}
+.offline .interstitial-wrapper{position:fixed;inset:0;max-width:none;padding-top:0;margin:0;width:100%}
 .runner-container{position:relative}
 #offline-resources{display:none}
-  #bar{position:fixed;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top) + 8px) 10px 8px;background:#dee1e6;pointer-events:none;display:flex;align-items:center;gap:4px}
+  #bar{position:fixed;z-index:10;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top) + 8px) 10px 8px;background:#dee1e6;pointer-events:none;display:flex;align-items:center;gap:4px}
   #bar .btn{width:34px;height:34px;flex:0 0 34px;display:flex;align-items:center;justify-content:center;color:#5f6368}
   #bar .btn svg{width:20px;height:20px;fill:currentColor}
   #bar .btn.dim{color:#b0b4ba}
